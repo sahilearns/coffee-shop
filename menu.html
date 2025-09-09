@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Coffee Corner — Menu</title>
+  <style>
+    body { font-family: Arial, sans-serif; background: #fdf6f0; margin:0; padding:0; }
+    header {
+      background: #6f4e37;
+      padding: 15px;
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    header img { height: 50px; }
+    nav a { color: #ffcc80; text-decoration: none; margin: 0 15px; font-weight: bold; }
+    nav a:hover { color: #fff3e0; }
+    h1 { text-align: center; color: #6f4e37; margin: 20px 0; }
+    .menu {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+      padding: 20px;
+      max-width: 1000px;
+      margin: auto;
+    }
+    .card {
+      background: #fff;
+      border-radius: 10px;
+      padding: 15px;
+      text-align: center;
+      box-shadow: 2px 2px 6px rgba(0,0,0,0.1);
+    }
+    .card img {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+      border-radius: 8px;
+    }
+    .btn {
+      background: #6f4e37;
+      color: white;
+      border: none;
+      padding: 8px 14px;
+      border-radius: 6px;
+      cursor: pointer;
+      margin-top: 10px;
+    }
+    .btn:hover { background: #8d6e63; }
+    #summary {
+      max-width: 700px;
+      margin: 20px auto;
+      padding: 15px;
+      border: 2px dashed #6f4e37;
+      background: #fff8e1;
+      border-radius: 6px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <img src="logo.png" alt="Coffee Corner Logo">
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="menu.html">Menu</a>
+    </nav>
+  </header>
+
+  <h1>Our Menu</h1>
+
+  <div class="menu">
+    <div class="card">
+      <img src="espresso.jpg" alt="Espresso">
+      <h3>Espresso — ₹80</h3>
+      Qty: <input type="number" id="espresso" min="0" value="0">
+    </div>
+
+    <div class="card">
+      <img src="cappuccino.jpg" alt="Cappuccino">
+      <h3>Cappuccino — ₹120</h3>
+      Qty: <input type="number" id="cappuccino" min="0" value="0">
+    </div>
+
+    <div class="card">
+      <img src="latte.jpg" alt="Latte">
+      <h3>Latte — ₹100</h3>
+      Qty: <input type="number" id="latte" min="0" value="0">
+    </div>
+
+    <div class="card">
+      <img src="americano.jpg" alt="Americano">
+      <h3>Americano — ₹90</h3>
+      Qty: <input type="number" id="americano" min="0" value="0">
+    </div>
+  </div>
+
+  <div style="text-align:center; margin: 20px;">
+    <button class="btn" onclick="placeOrder()">Place Order</button>
+  </div>
+
+  <div id="summary"></div>
+
+  <script>
+    function placeOrder() {
+      let espresso = parseInt(document.getElementById("espresso").value) || 0;
+      let cappuccino = parseInt(document.getElementById("cappuccino").value) || 0;
+      let latte = parseInt(document.getElementById("latte").value) || 0;
+      let americano = parseInt(document.getElementById("americano").value) || 0;
+
+      let total = espresso*80 + cappuccino*120 + latte*100 + americano*90;
+
+      let summary = "<h2><b>Order Summary</b></h2>";
+      if (espresso) summary += "<p>Espresso x " + espresso + " = ₹" + (espresso*80) + "</p>";
+      if (cappuccino) summary += "<p>Cappuccino x " + cappuccino + " = ₹" + (cappuccino*120) + "</p>";
+      if (latte) summary += "<p>Latte x " + latte + " = ₹" + (latte*100) + "</p>";
+      if (americano) summary += "<p>Americano x " + americano + " = ₹" + (americano*90) + "</p>";
+
+      if (total === 0) {
+        summary += "<p><i>No items selected. Please add something to your cart!</i></p>";
+      } else {
+        summary += "<hr><p><b>Total = ₹" + total + "</b></p>";
+        summary += "<p><i>Thank you! Your order has been placed.</i></p>";
+      }
+
+      document.getElementById("summary").innerHTML = summary;
+    }
+  </script>
+</body>
+</html>
